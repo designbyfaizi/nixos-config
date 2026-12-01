@@ -17,6 +17,10 @@ in
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelParams = [ "console=ttyAMA0" "console=tty1" ];
 
+  # After growing the boot volume in the OCI console, a reboot is enough:
+  boot.growPartition = true;          # grow the root partition to fill the disk (runs early in boot)
+  fileSystems."/".autoResize = true;  # then grow the ext4 filesystem to fill the partition
+
 
   # ── Network ───────────────────────────────────────────
   networking.hostName = "khakcsar";
